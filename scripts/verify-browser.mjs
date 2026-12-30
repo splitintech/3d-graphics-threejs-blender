@@ -21,7 +21,11 @@ const url = `http://127.0.0.1:${server.address().port}`;
 const cases = [
   { name: 'chrome-desktop', type: chromium, launch: { channel: 'chrome' } },
   { name: 'chromium-desktop', type: chromium, launch: { channel: 'chromium' } },
-  { name: 'firefox-desktop', type: firefox },
+  { name: 'firefox-desktop', type: firefox, launch: process.env.FIREFOX_MESA_X11 === '1' ? {
+    headless: false,
+    env: { ...process.env, LIBGL_ALWAYS_SOFTWARE: '1', GALLIUM_DRIVER: 'llvmpipe', MOZ_X11_EGL: '1' },
+    firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.forbid-software': false },
+  } : {} },
   { name: 'webkit-desktop', type: webkit },
   { name: 'chrome-mobile-emulation', type: chromium, launch: { channel: 'chrome' }, context: devices['Pixel 7'] },
   { name: 'chromium-mobile-emulation', type: chromium, launch: { channel: 'chromium' }, context: devices['Pixel 7'] },
