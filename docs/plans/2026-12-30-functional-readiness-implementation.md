@@ -124,10 +124,12 @@ it is not used to explain away a failed result. The raw first-attempt record is
 A reproducible [Linux browser workflow](../../.github/workflows/reference-handoff.yml)
 installs the pinned npm dependencies and browser/OS dependencies, verifies both
 checked-in GLBs, exercises all seven configurations, and uploads captures/JSON even
-on failure. This supplies a hosted engine gate when run on the PR. It does not
-regenerate the Blender fixture or substitute for physical Apple/Android GPU
-acceptance. Hosted execution has not been observed at the time of this local
-implementation commit.
+on failure. Ubuntu 24.04 passed all seven profiles on 30 December 2026. The
+four desktop profiles were Chrome, Chromium, Firefox and WebKit. The three
+mobile profiles were Chrome and Chromium in a Pixel 7 layout and WebKit in an
+iPhone 13 layout. Firefox rendered through Xvfb and Mesa llvmpipe. The job also
+validated both distributed GLBs. Physical-device acceptance remains open for
+Apple and Android hardware. [Hosted browser log and captures](https://github.com/splitintech/3d-graphics-threejs-blender/actions/runs/52829959456/job/163536865196)
 
 
 Public evidence stores portable error classes/reasons rather than launch arguments or stack paths. The authored source script regenerates the editable `.blend` locally; that binary is excluded because Blender stores incidental host-directory metadata. Blender PNG text metadata is stripped without changing any image chunks, and all distributed GLB/PNG assets were checked with `strings` for host paths.
