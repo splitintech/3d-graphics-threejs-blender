@@ -2,29 +2,55 @@
 
 **Go from a simple browser scene to a Blender model you can inspect on the web.**
 
-![The starter scene showing the lit blue cube on a black canvas](docs/screenshots/overview.png)
+![Original Blender reference object loaded by the starter](assets/threejs-minimal/models/blender-reference.png)
 
-*Screenshot of the included Three.js example. The example uses Three.js 0.160.0.*
-
-[Run the example](#try-the-browser-scene) · [Install in Cursor](#install-cursor) · [Files and references](#structure)
+The normal starter loads a checked-in GLB authored by Blender. The front has a blue/yellow checker and white upward arrow; a cyan side panel uses 35% opacity, and the orange beacon has a two-second animation. The previous cube export remains available as a smoke fixture. Three.js is pinned to **0.160.0**.
 
 ## Try the browser scene
 
-Use the starter to find out whether a rendering problem comes from the browser setup or from the model you are importing. The reference files also help an editor agent set up a product viewer, choose a loader or automate repeated exports.
-
-From the repository root, start a local server.
+Requires Node.js 18+, npm, Python 3 and a WebGL-capable browser. From a clean checkout:
 
 ```sh
+npm ci
 python3 -m http.server 8080 --bind 127.0.0.1 --directory assets/threejs-minimal
 ```
 
-Open `http://127.0.0.1:8080`. Look for a rotating blue cube and resize the window. The import map loads the pinned Three.js modules from a CDN. If the scene is blank, check the browser console for module requests and WebGL errors first.
+Open <http://127.0.0.1:8080>. Drag to orbit, use **Play beacon** to animate, and **Reset view** to restore the reference angle. The **Default cube** link loads `models/smoke.glb`. The checked-in models work without Blender. `npm ci` copies pinned modules into the ignored `vendor/` folder; all viewer requests then stay on the local origin, with no CDN at runtime. A missing model or unavailable WebGL produces a visible setup error.
+
+## Rebuild the Blender reference
+
+Install Blender separately. Set `BLENDER_EXECUTABLE` to its executable when it is not on PATH (on macOS: `/Applications/Blender.app/Contents/MacOS/Blender`).
+
+```sh
+python3 scripts/run_blender_script.py assets/create-reference-scene.py
+GLB_OUTPUT=assets/threejs-minimal/models/smoke.glb python3 scripts/run_blender_script.py assets/blender-export-snippet.py
+npm run verify:glb
+```
+
+The authored script creates the scene from factory startup, writes an original generated texture, exports the GLB, saves an editable local `.blend` (ignored in Git), and renders a CPU reference image. It uses no external assets. `REFERENCE_OUTPUT_DIR` selects a disposable directory. The export snippet also works with an existing scene:
+
+```sh
+GLB_OUTPUT=/absolute/path/model.glb python3 scripts/run_blender_script.py assets/blender-export-snippet.py /absolute/path/scene.blend
+```
+
+The runner fails if Blender is missing, the input is invalid or the Blender Python script fails. On hosts whose sandbox prevents Metal initialization, run Blender with normal local graphics access. Export applies modifiers and preserves glTF node transforms; it does not silently rescale an existing scene.
+
+## Verify the handoff
+
+The [manifest](assets/threejs-minimal/models/manifest.json) records expected metre bounds, axes, mesh/material names, texture and animation. Blender Z-up / -Y-front becomes glTF Y-up / +Z-front. The checker arrow must point upward. The independent Python verifier decodes actual vertex data and node transforms and validates embedded PNG dimensions, alpha and animation targets.
+
+```sh
+npx playwright install chromium firefox webkit
+npm run test:browser
+```
+
+Browser verification starts a fresh HTTP origin, exercises the normal starter in installed Chrome and Playwright Chromium/Firefox/WebKit, captures desktop and emulated mobile views, and writes `docs/verification/browser-results.json`. It checks actual GLB bounds, texture/alpha/clip loading, pixel variation, play/pause/reset, resize, smoke loading, failure UI and clean resource requests. Chrome must be installed for the Chrome case. Browser launch or graphics failures fail the check and remain visible in the report.
+
+See the [readiness plan](docs/plans/2026-12-30-functional-readiness-implementation.md) for the measured host matrix and [captures](docs/verification/). Mobile emulation checks viewport and engine behavior; physical iOS/Android GPU and touch acceptance remains a separate gate. PBR lighting differs between the CPU reference and web lights; captures support structural/visual comparison rather than a pixel-equality claim.
 
 ## Bring in your own model
 
-1. Review the [Blender export snippet](assets/blender-export-snippet.py) and choose an output file for a copy of your scene.
-2. Ask your editor agent to load the exported GLB into the [minimal scene](assets/threejs-minimal), keeping the cube as a size reference until the model is visible.
-3. Check scale, materials and camera framing on a smaller screen. For multiple models, use the [headless runner](scripts/run_blender_script.py) with your reviewed Blender script.
+Export a copy using the snippet, replace `models/reference.glb`, and refresh the normal viewer. Keep the smoke fixture for setup diagnosis. Review scale, front orientation, materials, animation and transparency on each intended device; the supplied manifest applies only to the original fixture.
 
 The skill supplies instructions and examples. Install Blender separately for modeling and scripted export.
 

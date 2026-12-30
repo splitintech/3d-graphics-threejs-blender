@@ -3,20 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Three.js minimal</title>
+  <link rel="icon" href="data:," />
+  <title>Blender export reference viewer</title>
   <style>
-    body { margin: 0; overflow: hidden; }
+    body { margin: 0; overflow: hidden; background: #162334; color: #edf5ff; font: 14px system-ui; }
     canvas { display: block; }
+    aside { position: absolute; top: 12px; left: 12px; max-width: min(420px, calc(100vw - 48px)); padding: 12px; background: #102030e8; border-radius: 8px; }
+    p { margin: 6px 0; }
+    button, a { font: inherit; color: inherit; }
+    button { background: #344b64; border: 1px solid #789; border-radius: 4px; padding: 5px 10px; }
+    #status[data-state="error"] { color: #ffb5a8; }
   </style>
 </head>
 <body>
+  <aside>
+    <strong>Blender → Three.js reference</strong>
+    <p id="status" role="status" data-state="loading">Loading exported GLB…</p>
+    <p>Front: blue/yellow checker with white upward arrow. Cyan side panel: 35% opacity.</p>
+    <button id="motion" disabled>Play beacon</button>
+    <button id="reset">Reset view</button>
+    <a href="?asset=smoke">Default cube</a> · <a href="?asset=reference">Reference</a>
+  </aside>
   <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
+    { "imports": {
+      "three": "./vendor/build/three.module.js",
+      "three/addons/": "./vendor/examples/jsm/"
+    } }
   </script>
   <script type="module" src="main.js"></script>
 </body>
