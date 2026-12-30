@@ -1,0 +1,29 @@
+name: Reference handoff
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run verify:glb
+      - run: npx playwright install --with-deps chromium firefox webkit chrome
+      - name: Render the fixtures, including Firefox with a Mesa-backed X11 display
+        env:
+          FIREFOX_MESA_X11: '1'
+        run: xvfb-run -a -s '-screen 0 1280x800x24 +extension GLX' npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-handoff-linux
+          path: docs/verification/

@@ -1,0 +1,50 @@
+{
+  "reference": {
+    "file": "reference.glb",
+    "bytes": 10408,
+    "meshes": [
+      "Base",
+      "Beacon",
+      "Body",
+      "Front",
+      "GlassPanel"
+    ],
+    "min": [
+      -1.0,
+      0.0,
+      -0.6000000238418579
+    ],
+    "max": [
+      1.0,
+      1.725000023841858,
+      0.6000000238418579
+    ],
+    "materials": 5,
+    "textures": 1,
+    "clips": [
+      "BeaconSpin"
+    ],
+    "generator": "Khronos glTF Blender I/O v5.2.41"
+  },
+  "smoke": {
+    "file": "smoke.glb",
+    "bytes": 1936,
+    "meshes": [
+      "Cube"
+    ],
+    "min": [
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "max": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "materials": 1,
+    "textures": 0,
+    "clips": [],
+    "generator": "Khronos glTF Blender I/O v5.2.41"
+  }
+}

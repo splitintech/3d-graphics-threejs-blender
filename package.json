@@ -1,0 +1,12 @@
+{
+  "name": "threejs-blender-reference",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "node scripts/prepare-viewer.mjs",
+    "verify:glb": "python3 scripts/verify_glb.py",
+    "test:browser": "node scripts/verify-browser.mjs"
+  },
+  "dependencies": { "three": "0.160.0" },
+  "devDependencies": { "playwright": "1.59.1" }
+}

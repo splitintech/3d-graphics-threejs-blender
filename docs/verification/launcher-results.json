@@ -1,0 +1,14 @@
+{
+  "host": "macOS 27.2.1 arm64, Apple M2 (10 GPU cores)",
+  "blender": "5.2.3 LTS e13b728c6880",
+  "checks": [
+    { "case": "factory cube through normal launcher and export snippet", "exit": 0, "result": "passed" },
+    { "case": "authored fixture through normal launcher, CPU render and saved editable blend", "exit": 0, "result": "passed" },
+    { "case": "missing script", "exit": 1, "message": "Script not found", "result": "passed" },
+    { "case": "missing blend", "exit": 1, "message": "Blend file not found", "result": "passed" },
+    { "case": "invalid explicit BLENDER_EXECUTABLE", "exit": 1, "message": "Blender not found", "result": "passed" },
+    { "case": "real Blender Python exception", "exit": 1, "message": "intentional launcher propagation check", "result": "passed" },
+    { "case": "independent rebuild in disposable directory", "result": "passed", "referenceGlbSha256": "d0958746b3ba8f40ab58634af665be9d2e7fca4855492398a9445147ada2fde0", "byteIdentical": true }
+  ],
+  "environmentBoundary": "Sandboxed Blender initially exited 245 during Metal probing before Python execution. Running the same installed Blender with normal graphics access passed. This is host access evidence, not a changed export setting."
+}

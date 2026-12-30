@@ -40,3 +40,24 @@
 - Name objects and materials clearly in Blender; names are preserved in glTF and can help when finding meshes in `gltf.scene.getObjectByName(...)`.
 - Remove unused objects/materials before export to keep file size down.
 - Apply modifiers and transforms before export (Blender export has “Apply Modifiers” and “Apply Transform” options) so the mesh in Three.js matches what you see in Blender.
+
+## Executable reference handoff
+
+The normal [starter](../assets/threejs-minimal/index.html) now loads the real
+[reference GLB](../assets/threejs-minimal/models/reference.glb) with `GLTFLoader`.
+Run `npm ci` once to prepare local pinned Three.js 0.160.0 modules, then serve
+`assets/threejs-minimal` over HTTP. No CDN is needed during viewing.
+
+The [authored fixture](../assets/create-reference-scene.py) starts from a clean
+scene with metre units: Blender -Y is front, converted to glTF +Z. The up arrow
+must remain upright, the base is 2 m wide, the cyan side panel has alpha .35,
+and `BeaconSpin` lasts 2 s. The [manifest](../assets/threejs-minimal/models/manifest.json)
+and `npm run verify:glb` check these independently of Blender. Exporting modifiers
+with `export_apply=True` is not the same as baking all object transforms: loaders
+must honor node TRS, as the supplied loader does.
+
+The viewer uses sRGB output, ACES filmic tone mapping and explicit hemisphere/key
+lighting. These are inspection lights, not a promise of pixel equality with the
+Blender CPU render. Transparency uses glTF alpha BLEND; overlapping transparent
+surfaces may have renderer-dependent sorting. See the owning readiness plan for
+measured browser/graphics coverage and the remaining physical-device gates.

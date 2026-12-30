@@ -19,8 +19,8 @@ import shutil
 def find_blender():
     """Prefer BLENDER_EXECUTABLE env; else look for 'blender' on PATH."""
     exe = os.environ.get("BLENDER_EXECUTABLE")
-    if exe and os.path.isfile(exe):
-        return exe
+    if exe:
+        return shutil.which(exe) if os.path.isfile(exe) and os.access(exe, os.X_OK) else None
     return shutil.which("blender")
 
 
@@ -50,9 +50,15 @@ def main():
     cmd = [blender]
     if blend_path:
         cmd.append(blend_path)
-    cmd.extend(["--background", "--python", script_path])
+    if not blend_path:
+        cmd.append("--factory-startup")
+    cmd.extend(["--background", "--python-exit-code", "1", "--python", script_path])
 
-    result = subprocess.run(cmd)
+    try:
+        result = subprocess.run(cmd)
+    except OSError as error:
+        print(f"Cannot launch Blender: {error}", file=sys.stderr)
+        sys.exit(1)
     sys.exit(result.returncode)
 
 

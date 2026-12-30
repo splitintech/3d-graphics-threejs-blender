@@ -36,7 +36,8 @@ This skill covers creating and modifying 3D graphics for the web (Three.js) and 
 
 ## Assets
 
-- **threejs-minimal:** Use `assets/threejs-minimal/` as a minimal HTML + JS template for a Three.js scene (canvas, scene, camera, renderer, one mesh, resize, animation loop). Add loaders, controls, or post-processing as needed.
+- **threejs-minimal:** Run `npm ci`, then serve `assets/threejs-minimal/` over HTTP. The normal entry loads the original Blender-authored reference GLB with GLTFLoader, OrbitControls, play/pause and resize. `?asset=smoke` retains the default cube export. Modules are pinned locally to Three.js 0.160.0.
+- **create-reference-scene.py:** Rebuild the original textured, transparent, animated calibration object with the launcher. See `models/manifest.json`, `npm run verify:glb`, `npm run test:browser` and the readiness plan for measured host coverage. Emulated mobile captures do not qualify physical devices.
 - **blender-export-snippet.py:** Short commented Blender Python snippet for exporting the current scene as glTF/GLB with sensible defaults.
 
 ## Documentation links

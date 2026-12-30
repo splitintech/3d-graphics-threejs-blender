@@ -1,0 +1,803 @@
+{
+  "checkedAt": "2026-12-30T19:59:04.905Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "method": "Latest serial result per configuration; portable first-attempt and retry records retained separately.",
+  "results": [
+    {
+      "name": "chrome-desktop",
+      "physicalMobile": false,
+      "browser": "159.0.8154.113",
+      "errors": [],
+      "failedRequests": [],
+      "externalRequests": [],
+      "reference": {
+        "asset": "reference",
+        "three": "160",
+        "meshes": [
+          "Base",
+          "Beacon",
+          "Body",
+          "Front",
+          "GlassPanel"
+        ],
+        "materials": [
+          {
+            "name": "BaseNavy",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BeaconOrange",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BodyIvory",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "FrontChecker",
+            "opacity": 1,
+            "transparent": false,
+            "textured": true
+          },
+          {
+            "name": "GlassCyan",
+            "opacity": 0.3499999940395355,
+            "transparent": true,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          0,
+          -0.6000000238418579
+        ],
+        "max": [
+          1,
+          1.725000023841858,
+          0.6000000238418579
+        ],
+        "size": [
+          2,
+          1.725000023841858,
+          1.2000000476837158
+        ],
+        "clips": [
+          {
+            "name": "BeaconSpin",
+            "duration": 2
+          }
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+      },
+      "pixels": {
+        "sampledColors": 701,
+        "width": 1280,
+        "height": 800,
+        "error": 0
+      },
+      "smoke": {
+        "asset": "smoke",
+        "three": "160",
+        "meshes": [
+          "Cube"
+        ],
+        "materials": [
+          {
+            "name": "Material",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          -1,
+          -1
+        ],
+        "max": [
+          1,
+          1,
+          1
+        ],
+        "size": [
+          2,
+          2,
+          2
+        ],
+        "clips": [],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+      },
+      "resources": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/main.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/build/three.module.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+          "status": 200
+        },
+        {
+          "path": "/models/reference.glb",
+          "status": 200
+        },
+        {
+          "path": "http://127.0.0.1:58136/50109379-3cdf-4fa3-a4dd-823ede068be1",
+          "status": 200
+        },
+        {
+          "path": "/models/smoke.glb",
+          "status": 200
+        }
+      ],
+      "missingAssetMessage": "Cannot load reference.glb. Serve this folder over HTTP and check models/. fetch for \"http://127.0.0.1:58136/models/reference.glb\" responded with 404: Not Found",
+      "status": "passed"
+    },
+    {
+      "name": "chromium-desktop",
+      "physicalMobile": false,
+      "browser": "147.0.7727.15",
+      "errors": [],
+      "failedRequests": [],
+      "externalRequests": [],
+      "reference": {
+        "asset": "reference",
+        "three": "160",
+        "meshes": [
+          "Base",
+          "Beacon",
+          "Body",
+          "Front",
+          "GlassPanel"
+        ],
+        "materials": [
+          {
+            "name": "BaseNavy",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BeaconOrange",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BodyIvory",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "FrontChecker",
+            "opacity": 1,
+            "transparent": false,
+            "textured": true
+          },
+          {
+            "name": "GlassCyan",
+            "opacity": 0.3499999940395355,
+            "transparent": true,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          0,
+          -0.6000000238418579
+        ],
+        "max": [
+          1,
+          1.725000023841858,
+          0.6000000238418579
+        ],
+        "size": [
+          2,
+          1.725000023841858,
+          1.2000000476837158
+        ],
+        "clips": [
+          {
+            "name": "BeaconSpin",
+            "duration": 2
+          }
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+      },
+      "pixels": {
+        "sampledColors": 701,
+        "width": 1280,
+        "height": 800,
+        "error": 0
+      },
+      "smoke": {
+        "asset": "smoke",
+        "three": "160",
+        "meshes": [
+          "Cube"
+        ],
+        "materials": [
+          {
+            "name": "Material",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          -1,
+          -1
+        ],
+        "max": [
+          1,
+          1,
+          1
+        ],
+        "size": [
+          2,
+          2,
+          2
+        ],
+        "clips": [],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+      },
+      "resources": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/main.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/build/three.module.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+          "status": 200
+        },
+        {
+          "path": "/models/reference.glb",
+          "status": 200
+        },
+        {
+          "path": "http://127.0.0.1:58136/734390ec-d4f4-4557-9746-6545a77e7f67",
+          "status": 200
+        },
+        {
+          "path": "/models/smoke.glb",
+          "status": 200
+        }
+      ],
+      "missingAssetMessage": "Cannot load reference.glb. Serve this folder over HTTP and check models/. fetch for \"http://127.0.0.1:58136/models/reference.glb\" responded with 404: Not Found",
+      "status": "passed"
+    },
+    {
+      "name": "firefox-desktop",
+      "physicalMobile": false,
+      "status": "failed",
+      "error": {
+        "type": "Error",
+        "summary": "browserType.launch: Timeout 20000ms exceeded.",
+        "reason": "Host denied a browser child-process sandbox extension."
+      }
+    },
+    {
+      "name": "webkit-desktop",
+      "physicalMobile": false,
+      "browser": "26.4",
+      "errors": [],
+      "failedRequests": [],
+      "externalRequests": [],
+      "reference": {
+        "asset": "reference",
+        "three": "160",
+        "meshes": [
+          "Base",
+          "Beacon",
+          "Body",
+          "Front",
+          "GlassPanel"
+        ],
+        "materials": [
+          {
+            "name": "BaseNavy",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BeaconOrange",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BodyIvory",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "FrontChecker",
+            "opacity": 1,
+            "transparent": false,
+            "textured": true
+          },
+          {
+            "name": "GlassCyan",
+            "opacity": 0.3499999940395355,
+            "transparent": true,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          0,
+          -0.6000000238418579
+        ],
+        "max": [
+          1,
+          1.725000023841858,
+          0.6000000238418579
+        ],
+        "size": [
+          2,
+          1.725000023841858,
+          1.2000000476837158
+        ],
+        "clips": [
+          {
+            "name": "BeaconSpin",
+            "duration": 2
+          }
+        ],
+        "webgl": "WebGL 2.0",
+        "renderer": "Apple GPU"
+      },
+      "pixels": {
+        "sampledColors": 701,
+        "width": 1280,
+        "height": 800,
+        "error": 0
+      },
+      "smoke": {
+        "asset": "smoke",
+        "three": "160",
+        "meshes": [
+          "Cube"
+        ],
+        "materials": [
+          {
+            "name": "Material",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          -1,
+          -1
+        ],
+        "max": [
+          1,
+          1,
+          1
+        ],
+        "size": [
+          2,
+          2,
+          2
+        ],
+        "clips": [],
+        "webgl": "WebGL 2.0",
+        "renderer": "Apple GPU"
+      },
+      "resources": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/main.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/build/three.module.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+          "status": 200
+        },
+        {
+          "path": "/models/reference.glb",
+          "status": 200
+        },
+        {
+          "path": "http://127.0.0.1:58786/7fa753f9-61b6-44d5-a3ce-e189fe9f664c",
+          "status": 200
+        },
+        {
+          "path": "/models/smoke.glb",
+          "status": 200
+        }
+      ],
+      "missingAssetMessage": "Cannot load reference.glb. Serve this folder over HTTP and check models/. fetch for \"http://127.0.0.1:58786/models/reference.glb\" responded with 404: Not Found",
+      "status": "passed"
+    },
+    {
+      "name": "chromium-mobile-emulation",
+      "physicalMobile": false,
+      "status": "failed",
+      "error": {
+        "type": "Error",
+        "summary": "browserType.launch: Timeout 60000ms exceeded.",
+        "reason": "Browser launch timed out before a usable page."
+      }
+    },
+    {
+      "name": "webkit-mobile-emulation",
+      "physicalMobile": false,
+      "browser": "26.4",
+      "errors": [],
+      "failedRequests": [],
+      "externalRequests": [],
+      "reference": {
+        "asset": "reference",
+        "three": "160",
+        "meshes": [
+          "Base",
+          "Beacon",
+          "Body",
+          "Front",
+          "GlassPanel"
+        ],
+        "materials": [
+          {
+            "name": "BaseNavy",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BeaconOrange",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BodyIvory",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "FrontChecker",
+            "opacity": 1,
+            "transparent": false,
+            "textured": true
+          },
+          {
+            "name": "GlassCyan",
+            "opacity": 0.3499999940395355,
+            "transparent": true,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          0,
+          -0.6000000238418579
+        ],
+        "max": [
+          1,
+          1.725000023841858,
+          0.6000000238418579
+        ],
+        "size": [
+          2,
+          1.725000023841858,
+          1.2000000476837158
+        ],
+        "clips": [
+          {
+            "name": "BeaconSpin",
+            "duration": 2
+          }
+        ],
+        "webgl": "WebGL 2.0",
+        "renderer": "Apple GPU"
+      },
+      "pixels": {
+        "sampledColors": 560,
+        "width": 780,
+        "height": 1328,
+        "error": 0
+      },
+      "smoke": {
+        "asset": "smoke",
+        "three": "160",
+        "meshes": [
+          "Cube"
+        ],
+        "materials": [
+          {
+            "name": "Material",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          -1,
+          -1
+        ],
+        "max": [
+          1,
+          1,
+          1
+        ],
+        "size": [
+          2,
+          2,
+          2
+        ],
+        "clips": [],
+        "webgl": "WebGL 2.0",
+        "renderer": "Apple GPU"
+      },
+      "resources": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/main.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/build/three.module.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+          "status": 200
+        },
+        {
+          "path": "/models/reference.glb",
+          "status": 200
+        },
+        {
+          "path": "http://127.0.0.1:58786/c92db1fc-726b-4b8e-9665-44087e4a6ee2",
+          "status": 200
+        },
+        {
+          "path": "/models/smoke.glb",
+          "status": 200
+        }
+      ],
+      "missingAssetMessage": "Cannot load reference.glb. Serve this folder over HTTP and check models/. fetch for \"http://127.0.0.1:58786/models/reference.glb\" responded with 404: Not Found",
+      "status": "passed"
+    },
+    {
+      "name": "chrome-mobile-emulation",
+      "physicalMobile": false,
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "emulation": {
+        "deviceScaleFactor": 2.625,
+        "isMobile": true,
+        "hasTouch": true,
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.15 Mobile Safari/537.36"
+      },
+      "errors": [],
+      "failedRequests": [],
+      "externalRequests": [],
+      "reference": {
+        "asset": "reference",
+        "three": "160",
+        "meshes": [
+          "Base",
+          "Beacon",
+          "Body",
+          "Front",
+          "GlassPanel"
+        ],
+        "materials": [
+          {
+            "name": "BaseNavy",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BeaconOrange",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "BodyIvory",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          },
+          {
+            "name": "FrontChecker",
+            "opacity": 1,
+            "transparent": false,
+            "textured": true
+          },
+          {
+            "name": "GlassCyan",
+            "opacity": 0.3499999940395355,
+            "transparent": true,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          0,
+          -0.6000000238418579
+        ],
+        "max": [
+          1,
+          1.725000023841858,
+          0.6000000238418579
+        ],
+        "size": [
+          2,
+          1.725000023841858,
+          1.2000000476837158
+        ],
+        "clips": [
+          {
+            "name": "BeaconSpin",
+            "duration": 2
+          }
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+      },
+      "pixels": {
+        "sampledColors": 595,
+        "width": 824,
+        "height": 1678,
+        "error": 0
+      },
+      "smoke": {
+        "asset": "smoke",
+        "three": "160",
+        "meshes": [
+          "Cube"
+        ],
+        "materials": [
+          {
+            "name": "Material",
+            "opacity": 1,
+            "transparent": false,
+            "textured": false
+          }
+        ],
+        "min": [
+          -1,
+          -1,
+          -1
+        ],
+        "max": [
+          1,
+          1,
+          1
+        ],
+        "size": [
+          2,
+          2,
+          2
+        ],
+        "clips": [],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+      },
+      "resources": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/main.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/build/three.module.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+          "status": 200
+        },
+        {
+          "path": "/models/reference.glb",
+          "status": 200
+        },
+        {
+          "path": "http://127.0.0.1:59449/de7a5b26-dc97-4be3-a971-6219870cc736",
+          "status": 200
+        },
+        {
+          "path": "/models/smoke.glb",
+          "status": 200
+        }
+      ],
+      "missingAssetMessage": "Cannot load reference.glb. Serve this folder over HTTP and check models/. fetch for \"http://127.0.0.1:59449/models/reference.glb\" responded with 404: Not Found",
+      "status": "passed"
+    }
+  ]
+}

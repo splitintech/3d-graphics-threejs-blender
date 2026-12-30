@@ -6,3 +6,7 @@ __pycache__/
 # Optional: ignore test output
 output.glb
 *.blend1
+node_modules/
+assets/threejs-minimal/vendor/
+.DS_Store
+assets/threejs-minimal/models/reference.blend
